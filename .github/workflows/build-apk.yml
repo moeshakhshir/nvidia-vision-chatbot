@@ -26,6 +26,19 @@ jobs:
       - name: Make Gradle executable
         run: chmod +x gradlew
 
+      - name: Generate debug keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore debug.keystore \
+            -storetype JKS \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Build APK
         run: ./gradlew --no-daemon assembleDebug
 
@@ -34,3 +47,4 @@ jobs:
         with:
           name: NVIDIA-Vision-Chatbot-APK
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
